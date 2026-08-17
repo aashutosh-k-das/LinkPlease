@@ -170,11 +170,11 @@ check("Malformed comment.created → doesn't crash (200)", s_bad == 200, f"got {
 
 # ─────────────────────────────────────────────────────────────
 header("T08 — Keyword matching → DM row created")
-time.sleep(2)  # let matching task run
+time.sleep(0.3)  # let matching task run
 _, stats = get("/stats")
-initial_queued = stats.get("queued", 0)
-check("DM row created after comment.created (queued > 0)", initial_queued > 0,
-      f"queued={initial_queued}")
+initial_total = stats.get("queued", 0) + stats.get("sent", 0)
+check("DM row created after comment.created (queued or sent > 0)", initial_total > 0,
+      f"queued={stats.get('queued', 0)} sent={stats.get('sent', 0)}")
 
 # ─────────────────────────────────────────────────────────────
 header("T09 — Duplicate DM blocked (same user, same rule, different event)")
@@ -216,7 +216,7 @@ new_evt = {
 }
 body_new = json.dumps(new_evt).encode()
 raw_webhook(body_new, {"X-PseudoGram-Signature": sign(body_new)})
-time.sleep(1)
+time.sleep(0.05)
 stats_before_del = get("/stats")[1]
 
 # Now delete the comment immediately (before worker can send)
@@ -233,7 +233,8 @@ stats_after_del = get("/stats")[1]
 # queued should have gone down (or failed gone up) — the DM was cancelled → marked failed
 total_before = stats_before_del.get("queued", 0) + stats_before_del.get("failed", 0)
 total_after = stats_after_del.get("queued", 0) + stats_after_del.get("failed", 0)
-check("Pending DM cancelled (failed count rose or queued fell)", total_after >= total_before,
+check("Pending DM cancelled (failed count rose or queued fell)",
+      stats_after_del.get("failed", 0) > stats_before_del.get("failed", 0) or stats_after_del.get("queued", 0) < stats_before_del.get("queued", 0),
       f"before_q={stats_before_del.get('queued')} after_q={stats_after_del.get('queued')} "
       f"before_f={stats_before_del.get('failed')} after_f={stats_after_del.get('failed')}")
 
