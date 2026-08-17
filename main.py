@@ -17,6 +17,9 @@ import logging
 import os
 from contextlib import asynccontextmanager
 from typing import Any, Dict
+from dotenv import load_dotenv
+
+load_dotenv()
 
 from fastapi import FastAPI, Request, HTTPException, status
 from pydantic import BaseModel
@@ -31,14 +34,11 @@ from worker import worker_loop, reconciliation_loop
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("linkplease.main")
 
-API_KEY = os.getenv(
-    "PSEUDOGRAM_API_KEY",
-    "YWFzaHV0b3Noa3VtYXJfZGFzQHNybWFwLmVkdS5pbg.ca35bded3f3bd6490a61",
-)
+API_KEY = os.getenv("PSEUDOGRAM_API_KEY")
 
 # IMPORTANT: Mock API signs with the registrant EMAIL, not the API key.
 # Observed empirically — see FAILURES.md.
-SIGNATURE_SECRET = os.getenv("PSEUDOGRAM_SIGNATURE_SECRET", "aashutoshkumar_das@srmap.edu.in")
+SIGNATURE_SECRET = os.getenv("PSEUDOGRAM_SIGNATURE_SECRET")
 
 _background_tasks: list[asyncio.Task] = []
 

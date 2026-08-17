@@ -28,9 +28,13 @@ import sys
 import time
 import urllib.error
 import urllib.request
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 BASE = "http://127.0.0.1:8000"
-SECRET = "aashutoshkumar_das@srmap.edu.in"
+SECRET = os.getenv("PSEUDOGRAM_SIGNATURE_SECRET", "")
 
 PASS = "\033[92m✅ PASS\033[0m"
 FAIL = "\033[91m❌ FAIL\033[0m"

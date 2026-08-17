@@ -20,13 +20,14 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from dotenv import load_dotenv
+
+load_dotenv()
 
 PSEUDOGRAM_BASE = "https://pseudogram-api.onrender.com"
 LOCAL_BASE = "http://127.0.0.1:8000"
-API_KEY = os.getenv(
-    "PSEUDOGRAM_API_KEY",
-    "YWFzaHV0b3Noa3VtYXJfZGFzQHNybWFwLmVkdS5pbg.ca35bded3f3bd6490a61",
-)
+SECRET = os.getenv("PSEUDOGRAM_SIGNATURE_SECRET", "")
+API_KEY = os.getenv("PSEUDOGRAM_API_KEY", "")
 EMAIL = "aashutoshkumar_das@srmap.edu.in"
 SSL_CTX = ssl._create_unverified_context()
 
