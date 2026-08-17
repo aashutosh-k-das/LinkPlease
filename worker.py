@@ -19,7 +19,7 @@ BASE_URL = "https://pseudogram-api.onrender.com"
 
 # BEHAVIOUR NOTE: The mock API returns HTTP 200 (not 202) on successful DM acceptance.
 # The spec says 202, but observed real behaviour is 200. We accept both.
-ACCEPTED_CODES = {202}
+ACCEPTED_CODES = {200, 202}
 
 # Max retry attempts before marking as failed
 MAX_ATTEMPTS = 5
