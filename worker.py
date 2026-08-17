@@ -14,7 +14,10 @@ load_dotenv()
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("linkplease.worker")
 
-API_KEY = os.getenv("PSEUDOGRAM_API_KEY")
+API_KEY = os.getenv(
+    "PSEUDOGRAM_API_KEY",
+    "YWFzaHV0b3Noa3VtYXJfZGFzQHNybWFwLmVkdS5pbg.ca35bded3f3bd6490a61",
+)
 BASE_URL = "https://pseudogram-api.onrender.com"
 
 # BEHAVIOUR NOTE: The mock API returns HTTP 200 (not 202) on successful DM acceptance.
